@@ -56,7 +56,7 @@ async function go(v){const i=v.p=="admin"?S:v.s;if(D.stages[i]&&!D.stages[i].bad
 function draw(){
  for(const k of["main","green","gold"])document.documentElement.style.setProperty("--"+k,D[k]);
  const s=D.stages[view.s],v=view.p;let o="";
- if(v=="home")o=`<img class="logo" src="${h(D.logo||LOGO)}" alt="شعار المجموعة"><h1>${h(D.title)}</h1>`+D.stages.map((x,i)=>`<button class="stage" data-go="stage" data-s="${i}">${pic(x.img,"⚜️")}${h(x.name)}</button>`).join("")+`<footer>${D.links.map(l=>`<a href="${h(l.u)}" target="_blank" rel="noopener">${h(l.t)}</a>`).join("")}<br><a href="#admin" data-go="admin">دخول الأدمن</a></footer>`;
+ if(v=="home")o=`<img class="logo" src="${h(D.logo||LOGO)}" alt="شعار المجموعة"><h1>${h(D.title)}</h1>`+D.stages.map((x,i)=>`<button class="stage" data-go="stage" data-s="${i}">${pic(x.img,"⚜️")}${h(x.name)}</button>`).join("")+`<footer>${D.links.map(l=>`<a href="${h(l.u)}" target="_blank" rel="noopener">${h(l.t)}</a>`).join("")}</footer>`;
  if(v=="stage")o=`<button class="back" data-go="home">رجوع</button><h2>شارات ${h(s.name)}</h2><p>${s.badges.length?"":"لا توجد شارات بعد"}</p><div class="grid">${s.badges.map((b,i)=>`<button class="badge" data-go="badge" data-s="${view.s}" data-b="${i}">${pic(b.img,"🏅")}${h(b.name)}</button>`).join("")}</div>`;
  if(v=="badge"){const b=s.badges[view.b];o=`<button class="back" data-go="stage" data-s="${view.s}">رجوع</button><div style="display:grid;justify-items:center">${pic(b.img,"🏅")}<h2>${h(b.name)}</h2></div><div class="box"><h3>شرح الشارة</h3>${h(b.about)}</div><div class="box"><h3>بنود الحصول على الشارة</h3><ol>${b.req.split("\n").filter(Boolean).map(r=>`<li>${h(r)}</li>`).join("")}</ol></div>`}
  if(v=="admin")o=admin();
@@ -104,4 +104,5 @@ app.onchange=async e=>{const t=e.target,d=t.dataset;
  save();draw()};
 app.innerHTML="<p>جاري التحميل…</p>";
 SET.get().then(x=>{if(x.exists)apply(x.data());auth.onAuthStateChanged(()=>draw())}).catch(e=>{app.innerHTML="<p>تعذر الاتصال: "+h(e.code||e.message)+"</p>"});
+window.onhashchange=()=>{if(location.hash=="#admin")go({p:"admin"})};
 </script></body></html>
