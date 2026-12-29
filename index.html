@@ -27,9 +27,9 @@ input[type=color]{height:42px}
 .who{text-align:center}
 footer{text-align:center;margin-top:24px;font-size:.9rem}footer a{display:inline-block;margin:0 8px}
 </style><style>
-:root{--bg:#f6efdd;--card:#fffaf0;--ink:#2a1d12;color-scheme:light}
-body{min-height:100vh;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27320%27%20height%3D%27320%27%20fill%3D%27none%27%20stroke%3D%27%235f7a54%27%20stroke-opacity%3D%27.13%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M-20%2060C60%2010%20110%20120%20190%2080S290%2020%20340%2070M-20%20100C60%2050%20110%20160%20190%20120S290%2060%20340%20110M-20%20220C50%20180%20120%20290%20200%20240S290%20190%20340%20230M-20%20260C50%20220%20120%20330%20200%20280S290%20230%20340%20270%27/%3E%3C/svg%3E"),linear-gradient(#f6efdd,#dfe6d3) fixed;padding-bottom:40px}
-main>h1{color:var(--main)}
+:root{--bg:#4a2f1f;--card:#5e3f2b;--ink:#fbefd5;color-scheme:dark}
+body{min-height:100vh;background:radial-gradient(#f3e3c066 2.5px,transparent 3px) 0 0/34px 34px,radial-gradient(#f3e3c040 2px,transparent 2.5px) 17px 17px/34px 34px,#4a2f1f;padding-bottom:40px}
+main>h1{color:#f3e3c0;text-shadow:0 2px 6px #0008}
 body.home #app{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 body.home #app>*{grid-column:1/-1;min-width:0}
 body.home .stage{grid-column:auto;flex-direction:column;justify-content:center;text-align:center;margin:0;padding:20px 8px;border-radius:24px;box-shadow:0 8px 18px #0003;background:linear-gradient(160deg,#e2a32b,#8a4f0e);transition:transform .2s}
@@ -42,18 +42,25 @@ body.home .stage[data-s="4"]{grid-column:1/-1;background:linear-gradient(160deg,
 .badge{border-radius:20px;box-shadow:0 6px 14px #0002;transition:transform .2s}
 .box{border:1px solid #c59a4566;border-top:4px solid var(--gold);border-radius:18px;box-shadow:0 8px 20px #0002}
 .btn,.back{border-radius:30px;padding:8px 18px;font-weight:700;background:linear-gradient(#f3d48a,#c59a45)}
-body.admin h2{text-align:center;color:var(--main);font-size:1.8rem}
+body.admin h2{text-align:center;color:#f3e3c0;font-size:1.8rem}
 body.admin .box{padding:0 16px 16px;margin:20px 0;overflow:hidden}
 body.admin .box>h3:first-child{margin:0 -16px 14px;padding:10px 16px;background:linear-gradient(90deg,#8d2c3c,#4d101c);color:#fff}
 body.admin .box:nth-of-type(2)>h3:first-child{background:linear-gradient(90deg,#2f7a48,#154028)}
 body.admin .box:nth-of-type(3)>h3:first-child{background:linear-gradient(90deg,#3565a8,#14264d)}
 body.admin .box:nth-of-type(4)>h3:first-child{background:linear-gradient(90deg,#6b4a9c,#2c1b48)}
 body.admin .box:nth-of-type(5)>h3:first-child{background:linear-gradient(90deg,#b7791f,#6e3f0b)}
-body.admin label{display:block;margin-top:10px;color:var(--main);font-weight:700}
-body.admin input,body.admin textarea,body.admin select{background:#fff;border-radius:12px;padding:10px}
+body.admin label{display:block;margin-top:10px;color:#f3e3c0;font-weight:700}
+body.admin input,body.admin textarea,body.admin select{background:#3b2518;border-radius:12px;padding:10px}
 input[type=file]{border-style:dashed}
 input::file-selector-button{background:#c59a45;color:#2a1d12;border:0;border-radius:20px;padding:6px 14px;margin-inline-end:10px;cursor:pointer}
-body.admin .row{background:#f1ead7;border:0;border-radius:12px;padding:8px 12px;margin:6px 0}
+body.admin .row{background:#3b2518;border:0;border-radius:12px;padding:8px 12px;margin:6px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;z-index:5;padding:8px 0;background:#4a2f1f}
+.tabs button{border:2px solid var(--gold);border-radius:14px;background:#3b2518;color:#f3e3c0;padding:8px 4px;font-weight:700;cursor:pointer}
+#app [data-t]{display:none}
+#app[data-tab=a] [data-t=a],#app[data-tab=b] [data-t=b],#app[data-tab=c] [data-t=c],#app[data-tab=d] [data-t=d]{display:block}
+#app[data-tab=a] .tabs [data-tab=a],#app[data-tab=b] .tabs [data-tab=b],#app[data-tab=c] .tabs [data-tab=c],#app[data-tab=d] .tabs [data-tab=d]{background:#f3e3c0;color:#3b2518}
+.nm{display:flex;align-items:center;gap:8px}.nm .pic{width:42px;height:42px;font-size:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
 </style>
 </head><body><main id="app"></main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -76,7 +83,7 @@ const db=firebase.firestore(),auth=firebase.auth(),SET=db.doc("settings/main"),C
 const isAdmin=()=>auth.currentUser&&auth.currentUser.email.toLowerCase()==ADMIN_EMAIL.toLowerCase();
 const fail=e=>{msg="حصل خطأ: "+(e.code||e.message);draw()};
 async function load(i){const q=await COL.where("stage","==",i).get();D.stages[i].badges=q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.at-b.at)}
-let view=location.hash=="#admin"?{p:"admin"}:{p:"home"},S=0,E=-1,msg="";
+let T="a",F=0,view=location.hash=="#admin"?{p:"admin"}:{p:"home"},S=0,E=-1,msg="";
 const app=document.getElementById("app");
 const h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pic=(src,i)=>src?`<img class="pic" src="${h(src)}" alt="">`:`<span class="pic">${i}</span>`;
@@ -90,20 +97,21 @@ function draw(){
  if(v=="badge"){const b=s.badges[view.b];o=`<button class="back" data-go="stage" data-s="${view.s}">رجوع</button><div style="display:grid;justify-items:center">${pic(b.img,"🏅")}<h2>${h(b.name)}</h2></div>${b.about?`<div class="box"><h3>شرح الشارة</h3>${h(b.about)}</div>`:""}${[["متطلبات الشارة",b.req],["المتطلبات الروحية",b.spirit]].map(([t,x])=>x?`<div class="box"><h3>${t}</h3><ol>${x.split("\n").filter(Boolean).map(r=>`<li>${h(r)}</li>`).join("")}</ol></div>`:"").join("")}`}
  if(v=="admin")o=admin();
  if(v!="admin")o=`<nav class="tubes">${D.tubes.map(x=>`<a ${x.u?`href="${h(x.u)}" target="_blank" rel="noopener"`:""}>${pic(x.img,x.i)}${h(x.t)}</a>`).join("")}</nav>`+o+`<div class="box who"><h3>المسؤولون</h3>${D.who.filter(Boolean).map(h).join("<br>")}</div>`;
- app.innerHTML=o;document.body.className=v}
+ app.innerHTML=o;document.body.className=v;app.dataset.tab=T}
 function admin(){if(!isAdmin())return`<button class="back" data-go="home">رجوع</button><h2>دخول الأدمن</h2><p>${msg}</p><button class="btn" data-act="login">دخول بحساب جوجل</button>${auth.currentUser?'<p>الحساب ده مش حساب الأدمن</p><button class="btn" data-act="logout">خروج</button>':""}`;
  if(!D.stages[S].badges){load(S).then(draw).catch(fail);return"<p>جاري التحميل…</p>"}
  const s=D.stages[S],b=s.badges[E]||{name:"",about:"",req:"",spirit:""};
- return`<button class="back" data-go="home">عرض المنصة</button><h2>صفحة الأدمن</h2><p role="status">${msg}</p><button class="btn" data-act="logout">خروج</button> <button class="btn" data-act="backup">تنزيل نسخة احتياطية</button><label>استرجاع نسخة<input type="file" id="restore" accept=".json"></label>
-<div class="box"><h3>الشارات</h3><select id="stage">${D.stages.map((x,i)=>`<option value="${i}"${i==S?" selected":""}>${h(x.name)}</option>`).join("")}</select>
+ return`<button class="back" data-go="home">عرض المنصة</button><h2>صفحة الأدمن</h2><nav class="tabs">${[["a","🏅 الشارات"],["b","👥 المسؤولين والروابط"],["c","🎨 شكل المنصة"],["d","💾 النسخ"]].map(([k,t])=>`<button data-tab="${k}">${t}</button>`).join("")}</nav><p role="status">${msg}</p><section class="box" data-t="d"><h3>النسخ الاحتياطي</h3><button class="btn" data-act="backup">تنزيل نسخة احتياطية</button><label>استرجاع نسخة<input type="file" id="restore" accept=".json"></label><button class="btn" data-act="logout">خروج</button></section>
+<div class="box" data-t="a"><h3>الشارات</h3><select id="stage">${D.stages.map((x,i)=>`<option value="${i}"${i==S?" selected":""}>${h(x.name)}</option>`).join("")}</select>
 <label>شعار المرحلة<input type="file" accept="image/*" data-img="stage"></label>
-${s.badges.map((x,i)=>`<div class="row">${h(x.name)}<span><button class="btn" data-edit="${i}">تعديل</button> <button class="btn" data-del="${i}">مسح</button></span></div>`).join("")}
-<h3>${E<0?"إضافة شارة":"تعديل الشارة"}</h3><input id="n" placeholder="اسم الشارة" value="${h(b.name)}"><label>صورة الشارة<input id="img" type="file" accept="image/*"></label><textarea id="about" rows="3" placeholder="الشرح">${h(b.about)}</textarea><textarea id="req" rows="4" placeholder="البنود، كل بند في سطر">${h(b.req)}</textarea><textarea id="spirit" rows="3" placeholder="المتطلبات الروحية، كل بند في سطر">${h(b.spirit||"")}</textarea>
-<button class="btn" data-act="badge">حفظ الشارة</button></div>
-<div class="box"><h3>المسؤولون (في كل الصفحات)</h3>${D.who.map((n,i)=>`<input id="who${i}" placeholder="اسم المسؤول ${i+1}" value="${h(n)}">`).join("")}<button class="btn" data-act="who">حفظ الأسماء</button></div>
-<div class="box"><h3>الدواير العلوية</h3>${D.tubes.map((x,i)=>`<b>${x.t}</b><label>الصورة المصغرة<input type="file" accept="image/*" data-img="t${i}"></label><input id="tu${i}" dir="ltr" placeholder="https://" value="${h(x.u)}">`).join("")}<button class="btn" data-act="tubes">حفظ الروابط</button></div>
-<div class="box"><h3>شكل المنصة</h3><input id="title" value="${h(D.title)}"><label>الشعار الرئيسي<input type="file" accept="image/*" data-img="logo"></label>${[["main","اللون الأساسي"],["green","اللون الثاني"],["gold","لون الإطار"]].map(([k,t])=>`<label>${t}<input type="color" data-color="${k}" value="${D[k]}"></label>`).join("")}<button class="btn" data-act="title">حفظ الاسم</button></div>
-<div class="box"><h3>روابط الدعم والإعلانات</h3>${D.links.map((l,i)=>`<div class="row">${h(l.t)}<button class="btn" data-unlink="${i}">مسح</button></div>`).join("")}<input id="lt" placeholder="عنوان الرابط"><input id="lu" dir="ltr" placeholder="https://"><button class="btn" data-act="link">إضافة الرابط</button></div>`}
+${s.badges.map((x,i)=>`<div class="row"><span class="nm">${pic(x.img,"🏅")}${h(x.name)}</span><span><button class="btn" data-edit="${i}">تعديل</button> <button class="btn" data-del="${i}">مسح</button></span></div>`).join("")}
+<button class="btn" data-act="new">➕ إضافة شارة</button>
+<div ${F?"":"hidden"}><h3>${E<0?"إضافة شارة":"تعديل الشارة"}</h3><input id="n" placeholder="اسم الشارة" value="${h(b.name)}"><label>صورة الشارة<input id="img" type="file" accept="image/*"></label><textarea id="about" rows="3" placeholder="الشرح">${h(b.about)}</textarea><div class="two"><textarea id="req" rows="4" placeholder="البنود، كل بند في سطر">${h(b.req)}</textarea><textarea id="spirit" rows="3" placeholder="المتطلبات الروحية، كل بند في سطر">${h(b.spirit||"")}</textarea></div>
+<button class="btn" data-act="badge">حفظ الشارة</button></div></div>
+<div class="box" data-t="b"><h3>المسؤولون (في كل الصفحات)</h3>${D.who.map((n,i)=>`<input id="who${i}" placeholder="اسم المسؤول ${i+1}" value="${h(n)}">`).join("")}<button class="btn" data-act="who">حفظ الأسماء</button></div>
+<div class="box" data-t="b"><h3>الدواير العلوية</h3>${D.tubes.map((x,i)=>`<b>${x.t}</b><label>الصورة المصغرة<input type="file" accept="image/*" data-img="t${i}"></label><input id="tu${i}" dir="ltr" placeholder="https://" value="${h(x.u)}">`).join("")}<button class="btn" data-act="tubes">حفظ الروابط</button></div>
+<div class="box" data-t="c"><h3>شكل المنصة</h3><input id="title" value="${h(D.title)}"><label>الشعار الرئيسي<input type="file" accept="image/*" data-img="logo"></label>${[["main","اللون الأساسي"],["green","اللون الثاني"],["gold","لون الإطار"]].map(([k,t])=>`<label>${t}<input type="color" data-color="${k}" value="${D[k]}"></label>`).join("")}<button class="btn" data-act="title">حفظ الاسم</button></div>
+<div class="box" data-t="b"><h3>روابط الدعم والإعلانات</h3>${D.links.map((l,i)=>`<div class="row">${h(l.t)}<button class="btn" data-unlink="${i}">مسح</button></div>`).join("")}<input id="lt" placeholder="عنوان الرابط"><input id="lu" dir="ltr" placeholder="https://"><button class="btn" data-act="link">إضافة الرابط</button></div>`}
 async function backup(){const q=await COL.get(),{stages,...c}=D,a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({settings:{...c,imgs:stages.map(x=>x.img)},badges:q.docs.map(x=>({id:x.id,...x.data()}))})],{type:"application/json"}));a.download="scout-backup.json";a.click()}
 function apply(c){const{imgs=[],...rest}=c;Object.assign(D,rest);imgs.forEach((u,i)=>D.stages[i].img=u)}
 const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,360/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);let u=c.toDataURL("image/webp",.8);ok(u.startsWith("data:image/webp")?u:c.toDataURL("image/png"))};i.onerror=no;i.src=URL.createObjectURL(f)});
@@ -112,8 +120,10 @@ app.onclick=async e=>{const t=e.target.closest("button,a[data-go]");if(!t)return
  if(d.act=="login")return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(fail);
  if(d.act=="logout")return auth.signOut();
  if(d.act=="backup")return backup().catch(fail);
+ if(d.tab){app.dataset.tab=T=d.tab;return}
+ if(d.act=="new"){E=-1;F=1;return draw()}
  if(d.go){e.preventDefault();return go({p:d.go,s:+d.s,b:+d.b})}
- if(d.edit){E=+d.edit;draw();document.getElementById("n").scrollIntoView();return}
+ if(d.edit){E=+d.edit;F=1;draw();document.getElementById("n").scrollIntoView();return}
  if(d.del){if(!d.sure){d.sure=1;t.textContent="تأكيد المسح";return}try{await COL.doc(D.stages[S].badges[+d.del].id).delete();D.stages[S].badges.splice(+d.del,1);E=-1;msg="تم المسح"}catch(x){msg="لم يتم المسح: "+x.code}return draw()}
  else if(d.unlink)D.links.splice(+d.unlink,1);
  else if(d.act=="title")D.title=val("title");
@@ -124,11 +134,11 @@ app.onclick=async e=>{const t=e.target.closest("button,a[data-go]");if(!t)return
   const b={name:val("n"),img:old?old.img:"",about:val("about"),req:val("req"),spirit:val("spirit")};
   if(f)try{b.img=await shrink(f)}catch(x){}
   const ref=old?COL.doc(old.id):COL.doc();b.stage=S;b.at=old?old.at:Date.now();
-  try{await ref.set(b);b.id=ref.id;E<0?D.stages[S].badges.push(b):D.stages[S].badges[E]=b;E=-1;msg="تم الحفظ"}catch(x){msg="لم يتم الحفظ: "+x.code}return draw()}
+  try{await ref.set(b);b.id=ref.id;E<0?D.stages[S].badges.push(b):D.stages[S].badges[E]=b;E=-1;F=0;msg="تم الحفظ"}catch(x){msg="لم يتم الحفظ: "+x.code}return draw()}
  else return;save();draw()};
 app.onchange=async e=>{const t=e.target,d=t.dataset;
  if(t.id=="restore"){try{const j=JSON.parse(await t.files[0].text());for(const{id,...b}of j.badges)await COL.doc(id).set(b);apply(j.settings);D.stages.forEach(x=>x.badges=null);return save()}catch(x){return fail(x)}}
- if(t.id=="stage"){S=+t.value;E=-1;return draw()}
+ if(t.id=="stage"){S=+t.value;E=-1;F=0;return draw()}
  if(d.color)D[d.color]=t.value;else if(d.img&&t.files[0]){try{const u=await shrink(t.files[0]);d.img=="logo"?D.logo=u:d.img[0]=="t"?D.tubes[d.img[1]].img=u:D.stages[S].img=u}catch(x){return}}else return;
  save();draw()};
 app.innerHTML="<p>جاري التحميل…</p>";
