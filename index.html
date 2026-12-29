@@ -58,18 +58,18 @@ function draw(){
  const s=D.stages[view.s],v=view.p;let o="";
  if(v=="home")o=`<img class="logo" src="${h(D.logo||LOGO)}" alt="شعار المجموعة"><h1>${h(D.title)}</h1>`+D.stages.map((x,i)=>`<button class="stage" data-go="stage" data-s="${i}">${pic(x.img,"⚜️")}${h(x.name)}</button>`).join("")+`<footer>${D.links.map(l=>`<a href="${h(l.u)}" target="_blank" rel="noopener">${h(l.t)}</a>`).join("")}</footer>`;
  if(v=="stage")o=`<button class="back" data-go="home">رجوع</button><h2>شارات ${h(s.name)}</h2><p>${s.badges.length?"":"لا توجد شارات بعد"}</p><div class="grid">${s.badges.map((b,i)=>`<button class="badge" data-go="badge" data-s="${view.s}" data-b="${i}">${pic(b.img,"🏅")}${h(b.name)}</button>`).join("")}</div>`;
- if(v=="badge"){const b=s.badges[view.b];o=`<button class="back" data-go="stage" data-s="${view.s}">رجوع</button><div style="display:grid;justify-items:center">${pic(b.img,"🏅")}<h2>${h(b.name)}</h2></div><div class="box"><h3>شرح الشارة</h3>${h(b.about)}</div><div class="box"><h3>بنود الحصول على الشارة</h3><ol>${b.req.split("\n").filter(Boolean).map(r=>`<li>${h(r)}</li>`).join("")}</ol></div>`}
+ if(v=="badge"){const b=s.badges[view.b];o=`<button class="back" data-go="stage" data-s="${view.s}">رجوع</button><div style="display:grid;justify-items:center">${pic(b.img,"🏅")}<h2>${h(b.name)}</h2></div>${b.about?`<div class="box"><h3>شرح الشارة</h3>${h(b.about)}</div>`:""}${[["متطلبات الشارة",b.req],["المتطلبات الروحية",b.spirit]].map(([t,x])=>x?`<div class="box"><h3>${t}</h3><ol>${x.split("\n").filter(Boolean).map(r=>`<li>${h(r)}</li>`).join("")}</ol></div>`:"").join("")}`}
  if(v=="admin")o=admin();
  if(v!="admin")o=`<nav class="tubes">${D.tubes.map(x=>`<a ${x.u?`href="${h(x.u)}" target="_blank" rel="noopener"`:""}>${pic(x.img,x.i)}${h(x.t)}</a>`).join("")}</nav>`+o+`<div class="box who"><h3>المسؤولون</h3>${D.who.filter(Boolean).map(h).join("<br>")}</div>`;
  app.innerHTML=o}
 function admin(){if(!isAdmin())return`<button class="back" data-go="home">رجوع</button><h2>دخول الأدمن</h2><p>${msg}</p><button class="btn" data-act="login">دخول بحساب جوجل</button>${auth.currentUser?'<p>الحساب ده مش حساب الأدمن</p><button class="btn" data-act="logout">خروج</button>':""}`;
  if(!D.stages[S].badges){load(S).then(draw).catch(fail);return"<p>جاري التحميل…</p>"}
- const s=D.stages[S],b=s.badges[E]||{name:"",about:"",req:""};
+ const s=D.stages[S],b=s.badges[E]||{name:"",about:"",req:"",spirit:""};
  return`<button class="back" data-go="home">عرض المنصة</button><h2>صفحة الأدمن</h2><p role="status">${msg}</p><button class="btn" data-act="logout">خروج</button> <button class="btn" data-act="backup">تنزيل نسخة احتياطية</button><label>استرجاع نسخة<input type="file" id="restore" accept=".json"></label>
 <div class="box"><h3>الشارات</h3><select id="stage">${D.stages.map((x,i)=>`<option value="${i}"${i==S?" selected":""}>${h(x.name)}</option>`).join("")}</select>
 <label>شعار المرحلة<input type="file" accept="image/*" data-img="stage"></label>
 ${s.badges.map((x,i)=>`<div class="row">${h(x.name)}<span><button class="btn" data-edit="${i}">تعديل</button> <button class="btn" data-del="${i}">مسح</button></span></div>`).join("")}
-<h3>${E<0?"إضافة شارة":"تعديل الشارة"}</h3><input id="n" placeholder="اسم الشارة" value="${h(b.name)}"><label>صورة الشارة<input id="img" type="file" accept="image/*"></label><textarea id="about" rows="3" placeholder="الشرح">${h(b.about)}</textarea><textarea id="req" rows="4" placeholder="البنود، كل بند في سطر">${h(b.req)}</textarea>
+<h3>${E<0?"إضافة شارة":"تعديل الشارة"}</h3><input id="n" placeholder="اسم الشارة" value="${h(b.name)}"><label>صورة الشارة<input id="img" type="file" accept="image/*"></label><textarea id="about" rows="3" placeholder="الشرح">${h(b.about)}</textarea><textarea id="req" rows="4" placeholder="البنود، كل بند في سطر">${h(b.req)}</textarea><textarea id="spirit" rows="3" placeholder="المتطلبات الروحية، كل بند في سطر">${h(b.spirit||"")}</textarea>
 <button class="btn" data-act="badge">حفظ الشارة</button></div>
 <div class="box"><h3>المسؤولون (في كل الصفحات)</h3>${D.who.map((n,i)=>`<input id="who${i}" placeholder="اسم المسؤول ${i+1}" value="${h(n)}">`).join("")}<button class="btn" data-act="who">حفظ الأسماء</button></div>
 <div class="box"><h3>الدواير العلوية</h3>${D.tubes.map((x,i)=>`<b>${x.t}</b><label>الصورة المصغرة<input type="file" accept="image/*" data-img="t${i}"></label><input id="tu${i}" dir="ltr" placeholder="https://" value="${h(x.u)}">`).join("")}<button class="btn" data-act="tubes">حفظ الروابط</button></div>
@@ -92,7 +92,7 @@ app.onclick=async e=>{const t=e.target.closest("button,a[data-go]");if(!t)return
  else if(d.act=="tubes")D.tubes.forEach((x,i)=>{const u=val("tu"+i);x.u=/^https?:\/\//.test(u)?u:""});
  else if(d.act=="link"){if(!/^https?:\/\//.test(val("lu"))||!val("lt"))return;D.links.push({t:val("lt"),u:val("lu")})}
  else if(d.act=="badge"){if(!val("n"))return document.getElementById("n").focus();const old=D.stages[S].badges[E],f=document.getElementById("img").files[0];
-  const b={name:val("n"),img:old?old.img:"",about:val("about"),req:val("req")};
+  const b={name:val("n"),img:old?old.img:"",about:val("about"),req:val("req"),spirit:val("spirit")};
   if(f)try{b.img=await shrink(f)}catch(x){}
   const ref=old?COL.doc(old.id):COL.doc();b.stage=S;b.at=old?old.at:Date.now();
   try{await ref.set(b);b.id=ref.id;E<0?D.stages[S].badges.push(b):D.stages[S].badges[E]=b;E=-1;msg="تم الحفظ"}catch(x){msg="لم يتم الحفظ: "+x.code}return draw()}
